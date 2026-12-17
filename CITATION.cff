@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Support Vector Regression for Dune-Height Estimation"
+message: "If you use this software or its reproduction workflow, please cite the associated article."
+type: software
+authors:
+  - family-names: Abatan
+    given-names: Oluwasegun
+  - family-names: Weislogel
+    given-names: Amy
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Abatan
+      given-names: Oluwasegun
+    - family-names: Weislogel
+      given-names: Amy
+  title: "Paleohydrology and Machine-Assisted Estimation of Paleogeomorphology of Fluvial Channels of the Lower Middle Pennsylvanian Allegheny Formation, Birch River, WV"
+  journal: "Frontiers in Earth Science"
+  volume: 7
+  start: 361
+  year: 2020
+  doi: "10.3389/feart.2019.00361"
