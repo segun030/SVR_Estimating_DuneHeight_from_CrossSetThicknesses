@@ -1,6 +1,6 @@
 # Support Vector Regression for Dune-Height Estimation
 
-This repository provides a reproducible Python implementation of the support vector
+This repository provides a Python implementation of the support vector
 regression (SVR) approach described in:
 
 > Abatan, O., and Weislogel, A. (2020). "Paleohydrology and Machine-Assisted
@@ -9,21 +9,21 @@ regression (SVR) approach described in:
 > *Frontiers in Earth Science*, 7:361.
 > https://doi.org/10.3389/feart.2019.00361
 
-The model predicts dune height from measured cross-set thickness using an RBF
-SVR, following the publication's preprocessing and hyperparameter choices:
+By default, the workflow uses the publication's reported best RBF settings
+(`C=10`, `epsilon=0.01`, and `gamma=0.8`). If you pass a region column with
+`--region`, it instead runs an independent SVR grid search for each region.
+That search compares linear, polynomial, and RBF kernels; applies MinMax
+scaling inside each CV fold; selects parameters by cross-validated MSE; and
+reports held-out test metrics for each region.
 
-- normalize inputs and targets with `MinMaxScaler`
-- RBF kernel
-- `C=10`
-- `epsilon=0.01`
-- `gamma=0.8`
-- report RMSE and R-squared
+The optional search explores `C` values from 0.1 to 100, epsilon values from
+0.01 to 0.5, and gamma values from 0.5 to 0.8 for polynomial and RBF kernels.
 
 ## Repository layout
 
 ```text
 data/
-  example_cross_set_data.csv  # synthetic demonstration data
+  example_cross_set_data.csv  # synthetic demonstration data with two regions
   README.md                   # data format and provenance guidance
 docs/
   reproducibility.md
@@ -55,15 +55,23 @@ python scripts/train_model.py \
   --input data/example_cross_set_data.csv \
   --feature cross_set_thickness_mm \
   --target dune_height_mm \
-  --output outputs/svr_model.joblib
+  --region region \
+  --output-dir outputs/region_models
 ```
 
-The script prints training and held-out test metrics and writes the fitted
-pipeline to `outputs/svr_model.joblib`.
+The `--region` argument is optional. Omit it to use the publication's reported
+settings for one model using all rows; provide it to tune and fit separate
+models by region.
+
+The script writes one fitted model per region and a `metrics.csv` summary under
+`outputs/region_models/`. Hyperparameters are tuned only on each region's
+training split; the held-out test split is reserved for final evaluation.
 
 ## Using publication or field data
 
 Place tabular cross-set and dune-height measurements in `data/` and document
-their source and units in `data/README.md`. Do not claim publication reproduction
-until the original supplementary data and the exact train/test split are used.
-See `docs/reproducibility.md` for the intended workflow and limitations.
+their source and units in `data/README.md`. To tune independently by region,
+include a region column and pass its name with `--region`. Do not claim
+publication reproduction until the original supplementary data, search
+details, and exact train/test split are used. See `docs/reproducibility.md`
+for details.
