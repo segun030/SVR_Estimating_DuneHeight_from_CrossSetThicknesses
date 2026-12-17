@@ -1,5 +1,7 @@
 # Support Vector Regression for Dune-Height Estimation
 
+**Publication:** Abatan and Weislogel (2020), *Frontiers in Earth Science* 7:361.
+
 This repository provides a Python implementation of the support vector
 regression (SVR) approach described in:
 
@@ -24,8 +26,9 @@ The optional search explores `C` values from 0.1 to 100, epsilon values from
 ```text
 data/
   example_cross_set_data.csv  # synthetic demonstration data with two regions
-  README.md                   # data format and provenance guidance
+  README.md                   # data format and provenance
 docs/
+  Paleohydrology_and_Machine-Assisted_Estimation.pdf
   reproducibility.md
 scripts/
   train_model.py
@@ -55,13 +58,21 @@ python scripts/train_model.py \
   --input data/example_cross_set_data.csv \
   --feature cross_set_thickness_mm \
   --target dune_height_mm \
-  --region region \
   --output-dir outputs/region_models
 ```
 
 The `--region` argument is optional. Omit it to use the publication's reported
 settings for one model using all rows; provide it to tune and fit separate
 models by region.
+
+For a separate grid search per region:
+
+```bash
+python scripts/train_model.py \
+  --input data/example_cross_set_data.csv \
+  --region region \
+  --output-dir outputs/region_models
+```
 
 The script writes one fitted model per region and a `metrics.csv` summary under
 `outputs/region_models/`. Hyperparameters are tuned only on each region's

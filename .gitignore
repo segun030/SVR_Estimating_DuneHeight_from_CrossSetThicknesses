@@ -128,5 +128,9 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
+# Local package metadata and Python caches
+*.egg-info/
+__pycache__/
+
 # Generated model outputs
 outputs/
